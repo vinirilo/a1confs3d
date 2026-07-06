@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Técnico Avançado - Bambu Lab A1 Mini</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern CSS variables and reset */
+        :root {
+            --primary: #00b074;
+            --primary-glow: rgba(0, 176, 116, 0.15);
+            --primary-hover: #008e5d;
+            --bg-dark: #0b0f19;
+            --bg-card: #151d30;
+            --bg-body: #0e1424;
+            --border-color: #242f4c;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dark: #0f172a;
+            --accent-yellow: #eab308;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        /* Container styling */
+        .app-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Banner Header with glowing design */
+        header {
+            position: relative;
+            padding: 50px 0 30px;
+            border-bottom: 1px solid var(--border-color);
+            background: radial-gradient(circle at 80% 20%, var(--primary-glow) 0%, transparent 60%);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .badge-brand {
+            align-self: flex-start;
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        /* Interactive navigation tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 10px;
+            margin-top: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            padding-right: 20px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-color) var(--bg-body);
+        }
+        
+        .nav-tabs::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .nav-tabs::-webkit-scrollbar-track {
+            background: var(--bg-body);
+        }
+        
+        .nav-tabs::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 10px;
+        }
+
+        .nav-tabs::-webkit-scrollbar-thumb:hover {
+            background-color: var(--primary);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Section layout */
+        .tab-content {
+            display: none;
+            padding-top: 40px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid specifications */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 176, 116, 0.4);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Hard facts overview badge row */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 45px;
+            background: linear-gradient(135deg, rgba(21, 29, 48, 0.5), rgba(11, 15, 25, 0.5));
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        @media (max-width: 768px) {
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 15px;
+            }
+            .stat-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .stat-lbl {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* Interactive Nozzle Selector styling */
+        .nozzle-dashboard {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 768px) {
+            .nozzle-dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .nozzle-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nozzle-btn {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: left;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nozzle-btn:hover {
+            border-color: rgba(0, 176, 116, 0.3);
+            color: var(--text-main);
+        }
+
+        .nozzle-btn.active {
+            background: linear-gradient(135deg, rgba(0, 176, 116, 0.1), rgba(0, 176, 116, 0.02));
+            border-color: var(--primary);
+            color: var(--text-main);
+        }
+
+        .nozzle-btn-size {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .nozzle-details {
+            border-left: 1px solid var(--border-color);
+            padding-left: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            .nozzle-details {
+                border-left: none;
+                padding-left: 0;
+                padding-top: 20px;
+                border-top: 1px solid var(--border-color);
+            }
+        }
+
+        .nozzle-title-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .nozzle-material-badge {
+            background-color: var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .nozzle-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .nozzle-stat-card {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .nozzle-stat-val {
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nozzle-pro-tip {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--accent-blue);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.9rem;
+            color: #dbeafe;
+        }
+
+        /* Filament filter & ratings */
+        .filter-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            align-items: center;
+        }
+
+        .search-bar {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-bar:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .filter-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .filament-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .filament-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
+        }
+
+        .filament-card:hover {
+            border-color: rgba(0, 176, 116, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .filament-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .filament-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 2px;
+            color: var(--accent-yellow);
+        }
+
+        .star-icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .star-icon.empty {
+            color: #3b4d6b;
+        }
+
+        .filament-badges {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge-compat {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .badge-compat.excelente { background-color: rgba(0, 176, 116, 0.15); color: var(--primary); }
+        .badge-compat.bom { background-color: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .badge-compat.moderado { background-color: rgba(234, 179, 8, 0.15); color: var(--accent-yellow); }
+        .badge-compat.n-recomendado { background-color: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+
+        .badge-ams {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            background-color: #273549;
+            color: var(--text-main);
+        }
+
+        .filament-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background-color: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+
+        .filament-spec-item strong {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .filament-spec-item span {
+            color: var(--text-main);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .filament-body {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .filament-tips {
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            font-size: 0.85rem;
+        }
+
+        .filament-tips strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Infill patterns dictionary */
+        .infill-dictionary {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .infill-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .infill-card:hover {
+            border-color: rgba(0, 176, 116, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .infill-card {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 20px;
+            }
+        }
+
+        .infill-visualizer {
+            width: 160px;
+            height: 160px;
+            background-color: var(--bg-body);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            align-self: flex-start;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        @media (max-width: 768px) {
+            .infill-visualizer {
+                align-self: center;
+            }
+        }
+
+        .infill-visualizer svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .infill-card-details h3 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .infill-type-badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background-color: #273549;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .infill-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .infill-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            background-color: rgba(255,255,255,0.01);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .infill-meta-column h5 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .infill-meta-column p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .pro-con-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 580px) {
+            .pro-con-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pro-list, .con-list {
+            list-style: none;
+        }
+
+        .pro-list li::before {
+            content: "✓ ";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .con-list li::before {
+            content: "✗ ";
+            color: var(--accent-red);
+            font-weight: bold;
+        }
+
+        .pro-list li, .con-list li {
+            margin-bottom: 4px;
+            color: var(--text-muted);
+        }
+
+        /* Flow Calculator Section */
+        .calculator-container {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calculator-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group select {
+            background-color: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            font-family: inherit;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .calculator-results {
+            border-left: 1px solid var(--border-color);
+            padding-left: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-results {
+                border-left: none;
+                padding-left: 0;
+                padding-top: 30px;
+                border-top: 1px solid var(--border-color);
+            }
+        }
+
+        .flow-display-value {
+            font-family: 'Fira Code', monospace;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 5px;
+            text-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .flow-display-unit {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .flow-status-indicator {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+        }
+
+        .flow-status-indicator.safe {
+            background-color: rgba(0, 176, 116, 0.15);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .flow-status-indicator.warning {
+            background-color: rgba(234, 179, 8, 0.15);
+            color: var(--accent-yellow);
+            border-color: var(--accent-yellow);
+        }
+
+        .flow-status-indicator.danger {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+
+        .flow-advice {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 320px;
+        }
+
+        /* Guidelines layout styling */
+        .info-box {
+            background-color: rgba(21, 29, 48, 0.4);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .info-box h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box ul {
+            padding-left: 20px;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Help card styling */
+        .highlight-accent {
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+    <!-- Header Banner -->
+    <header>
+        <div class="header-content">
+            <span class="badge-brand">Bambu Lab A1 Mini</span>
+            <h1>Manual Avançado de Impressão 3D</h1>
+            <p>Guia definitivo e atlas completo de fatiamento, bicos, velocidades, taxas de fluxo volumétrico e padrões de preenchimento. Baseado em dados reais do ecossistema Bambu Studio / OrcaSlicer.</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="switchTab(event, 'tab-specs')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+                Hardware & Bicos
+            </button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-filaments')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Filamentos & Rankings
+            </button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-infills')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                Padrões de Preenchimento (15)
+            </button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-speeds')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Velocidade & Calculadora de Fluxo
+            </button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab-calibration')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                Calibração & Práticas
+            </button>
+        </nav>
+    </header>
+
+    <!-- SECTION 1: HARDWARE & BICOS -->
+    <div id="tab-specs" class="tab-content active">
+        <!-- Hardware Stats Strip -->
+        <div class="stats-strip">
+            <div class="stat-item">
+                <div class="stat-num">180³ mm</div>
+                <div class="stat-lbl">Volume de Impressão</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">300 °C</div>
+                <div class="stat-lbl">Temperatura Máx. Bico</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">80 °C</div>
+                <div class="stat-lbl">Temperatura Máx. Mesa</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">Direct Drive</div>
+                <div class="stat-lbl">Extrusora com Odomêtro</div>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 20px;">Ecossistema de Bicos (Nozzles) Intercambiáveis</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">A Bambu Lab A1 Mini utiliza um sistema inovador de hotend de troca rápida (Quick-Swap), que permite trocar todo o conjunto magnético com clipes em segundos. A escolha do diâmetro e material altera completamente o potencial da máquina.</p>
+
+        <!-- Nozzle Interactive Dashboard -->
+        <div class="nozzle-dashboard">
+            <div class="nozzle-menu">
+                <button class="nozzle-btn active" onclick="selectNozzle('0.4')">
+                    <span>Nozzle Padrão</span>
+                    <span class="nozzle-btn-size">0.4 mm</span>
+                </button>
+                <button class="nozzle-btn" onclick="selectNozzle('0.2')">
+                    <span>Nozzle Ultra-Fino</span>
+                    <span class="nozzle-btn-size">0.2 mm</span>
+                </button>
+                <button class="nozzle-btn" onclick="selectNozzle('0.6')">
+                    <span>Nozzle Técnico</span>
+                    <span class="nozzle-btn-size">0.6 mm</span>
+                </button>
+                <button class="nozzle-btn" onclick="selectNozzle('0.8')">
+                    <span>Nozzle Industrial</span>
+                    <span class="nozzle-btn-size">0.8 mm</span>
+                </button>
+            </div>
+            
+            <div class="nozzle-details" id="nozzle-details-panel">
+                <!-- Content injected dynamically via JavaScript -->
+                <div class="nozzle-title-bar">
+                    <h3 id="nozzle-name" style="margin:0;">Nozzle Padrão Versátil (0.4 mm)</h3>
+                    <span class="nozzle-material-badge" id="nozzle-material">Aço Inoxidável / Aço Temperado</span>
+                </div>
+                <div class="nozzle-stat-grid">
+                    <div class="nozzle-stat-card">
+                        <div style="font-size:0.75rem; color:var(--text-muted);">ALTURA DE CAMADA RECOMENDADA</div>
+                        <div class="nozzle-stat-val" id="nozzle-layer">0.08mm a 0.28mm</div>
+                    </div>
+                    <div class="nozzle-stat-card">
+                        <div style="font-size:0.75rem; color:var(--text-muted);">FLUXO MÁX. (PLA BASIC)</div>
+                        <div class="nozzle-stat-val" id="nozzle-flow">~15 - 21 mm³/s</div>
+                    </div>
+                    <div class="nozzle-stat-card">
+                        <div style="font-size:0.75rem; color:var(--text-muted);">RISCO DE ENTUPIMENTO</div>
+                        <div class="nozzle-stat-val" id="nozzle-clog" style="color: var(--primary);">Muito Baixo</div>
+                    </div>
+                </div>
+                <p id="nozzle-desc" style="margin-bottom: 20px; font-size: 0.95rem; color: var(--text-muted);">
+                    O bico padrão que acompanha a A1 Mini. Oferece o equilíbrio perfeito entre velocidade e nível de detalhe. Altamente recomendado para PLA, PETG e TPU convencionais. A versão em aço inoxidável é a padrão, mas existe o upgrade oficial em aço temperado caso queira rodar filamentos carregados como PLA-CF.
+                </p>
+                <div class="nozzle-pro-tip" id="nozzle-tip">
+                    <strong>💡 Dica do Técnico:</strong> Para impressões de uso geral, mantenha a largura de linha em 0.42mm. Se precisar imprimir saliências ou pontes severas sem suportes, reduzir a largura da linha de parede externa para 0.38mm pode melhorar a fixação em balanço.
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h4>Diferença de Materiais: Aço Inoxidável vs Aço Temperado</h4>
+            <ul>
+                <li><span class="highlight-accent">Aço Inoxidável (Stainless Steel):</span> Excelente condutividade térmica, ideal para filamentos não abrasivos (PLA, PETG, TPU convencionais). É o bico que vem instalado de fábrica na A1 Mini.</li>
+                <li><span class="highlight-accent">Aço Temperado (Hardened Steel):</span> Possui dureza de superfície muito superior. Obrigatório para filamentos contendo fibras cortadas de Carbono (CF), Vidro (GF), pós de madeira, filamentos magnéticos ou que brilham no escuro (Glow). Se usados no bico de aço inoxidável, causarão alargamento do orifício e perda de precisão em menos de 250g de extrusão.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECTION 2: FILAMENTOS & RANKINGS -->
+    <div id="tab-filaments" class="tab-content">
+        <h2 style="margin-bottom: 10px;">Catálogo Real & Classificação de Filamentos</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">
+            A A1 Mini possui características físicas únicas: é uma impressora de arquitetura aberta (sem enclausuramento), possui limites térmicos específicos (Mesa 80°C / Hotend 300°C) e utiliza o sistema AMS Lite. Isso afeta diretamente o ranking de sucesso dos filamentos.
+        </p>
+
+        <!-- Controls / Filters -->
+        <div class="filter-controls">
+            <input type="text" class="search-bar" id="filament-search" placeholder="Buscar filamento (ex: PLA, TPU, Nylon...)" oninput="filterFilaments()">
+            <button class="filter-btn active" onclick="setFilamentFilter('all', event)">Todos</button>
+            <button class="filter-btn" onclick="setFilamentFilter('5', event)">Excelente (5 ⭐)</button>
+            <button class="filter-btn" onclick="setFilamentFilter('4', event)">Muito Bom (4 ⭐)</button>
+            <button class="filter-btn" onclick="setFilamentFilter('low', event)">Limitado (&lt; 3 ⭐)</button>
+        </div>
+
+        <!-- Filament Cards Grid -->
+        <div class="filament-grid" id="filament-grid-container">
+            
+            <!-- PLA -->
+            <div class="filament-card" data-rating="5" data-name="pla">
+                <div>
+                    <div class="filament-header">
+                        <span class="filament-name">PLA / PLA-CF / Silk</span>
+                        <div class="star-rating">
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <div class="filament-badges">
+                        <span class="badge-compat excelente">Excelente</span>
+                        <span class="badge-ams">AMS Lite: Compatível</span>
+                    </div>
+                    <div class="filament-specs">
+                        <div class="filament-spec-item">
+                            <strong>Temp Extrusão</strong>
+                            <span>210 - 230 °C</span>
+                        </div>
+                        <div class="filament-spec-item">
+                            <strong>Temp Mesa</strong>
+                            <span>50 - 65 °C</span>
+                        </div>
+                    </div>
+                    <p class="filament-body">O filamento nativo da máquina. Não requer enclausuramento, tem baixíssimo encolhimento e aceita as velocidades máximas de 500 mm/s sem descolar da mesa de PEI.</p>
+                </div>
+                <div class="filament-tips">
+                    <strong>💡 Exemplos & Dicas:</strong>
+                    Figuras geométricas, brinquedos articulados e protótipos visuais. Ative refrigeração máxima (100%) da peça. Use bico de Aço Temperado para a linha PLA-CF (Fibra de Carbono).
+                </div>
+            </div>
+
+            <!-- PETG -->
+            <div class="filament-card" data-rating="5" data-name="petg">
+                <div>
+                    <div class="filament-header">
+                        <span class="filament-name">PETG / PETG-CF</span>
+                        <div class="star-rating">
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <div class="filament-badges">
+                        <span class="badge-compat excelente">Excelente</span>
+                        <span class="badge-ams">AMS Lite: Compatível</span>
+                    </div>
+                    <div class="filament-specs">
+                        <div class="filament-spec-item">
+                            <strong>Temp Extrusão</strong>
+                            <span>240 - 265 °C</span>
+                        </div>
+                        <div class="filament-spec-item">
+                            <strong>Temp Mesa</strong>
+                            <span>70 - 80 °C</span>
+                        </div>
+                    </div>
+                    <p class="filament-body">Melhor material mecânico de uso direto na A1 Mini. Resistência química, térmica (até 75°C) e durabilidade externa. Adere perfeitamente na chapa PEI texturizada.</p>
+                </div>
+                <div class="filament-tips">
+                    <strong>💡 Exemplos & Dicas:</strong>
+                    Suportes mecânicos, potes funcionais e organizadores automotivos. Reduza o cooler de resfriamento da peça para 20-40% para maximizar a fusão das camadas e a resistência mecânica.
+                </div>
+            </div>
+
+            <!-- TPU -->
+            <div class="filament-card" data-rating="4" data-name="tpu">
+                <div>
+                    <div class="filament-header">
+                        <span class="filament-name">TPU (Flexível 95A / 85A)</span>
+                        <div class="star-rating">
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <div class="filament-badges">
+                        <span class="badge-compat bom">Muito Bom</span>
+                        <span class="badge-ams" style="background-color: var(--accent-red); color: white;">AMS Lite: NÃO Compatível</span>
+                    </div>
+                    <div class="filament-specs">
+                        <div class="filament-spec-item">
+                            <strong>Temp Extrusão</strong>
+                            <span>220 - 240 °C</span>
+                        </div>
+                        <div class="filament-spec-item">
+                            <strong>Temp Mesa</strong>
+                            <span>30 - 50 °C</span>
+                        </div>
+                    </div>
+                    <p class="filament-body">O sistema direct drive da A1 Mini empurra o filamento flexível direto para a zona de fusão de forma extremamente estável, prevenindo travamentos clássicos ocorridos em tubos Bowden.</p>
+                </div>
+                <div class="filament-tips">
+                    <strong>💡 Exemplos & Dicas:</strong>
+                    Capinhas de celular, gaxetas, amortecedores de impacto. <strong>IMPORTANTE:</strong> Nunca use o TPU no AMS Lite, pois ele esticará e causará congestionamento grave. Alimente-o sempre pelo suporte externo traseiro.
+                </div>
+            </div>
+
+            <!-- PVA -->
+            <div class="filament-card" data-rating="4" data-name="pva">
+                <div>
+                    <div class="filament-header">
+                        <span class="filament-name">PVA (Suporte Solúvel)</span>
+                        <div class="star-rating">
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <div class="filament-badges">
+                        <span class="badge-compat bom">Muito Bom</span>
+                        <span class="badge-ams">AMS Lite: Compatível</span>
+                    </div>
+                    <div class="filament-specs">
+                        <div class="filament-spec-item">
+                            <strong>Temp Extrusão</strong>
+                            <span>190 - 210 °C</span>
+                        </div>
+                        <div class="filament-spec-item">
+                            <strong>Temp Mesa</strong>
+                            <span>50 - 60 °C</span>
+                        </div>
+                    </div>
+                    <p class="filament-body">O par perfeito para impressões complexas usando o AMS Lite. Cria interfaces de suporte que se dissolvem completamente na água morna, permitindo acabamentos de teto perfeitos.</p>
+                </div>
+                <div class="filament-tips">
+                    <strong>💡 Exemplos & Dicas:</strong>
+                    Engrenagens cativas de peça única, esculturas tridimensionais muito vazadas. O PVA é altamente hidrofílico (absorve umidade do ar muito rápido). Guarde em saco selado com muito dessecante.
+                </div>
+            </div>
+
+            <!-- ABS / ASA -->
+            <div class="filament-card" data-rating="2" data-name="abs asa">
+                <div>
+                    <div class="filament-header">
+                        <span class="filament-name">ABS / ASA</span>
+                        <div class="star-rating">
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <div class="filament-badges">
+                        <span class="badge-compat n-recomendado">Não Recomendado</span>
+                        <span class="badge-ams">AMS Lite: Compatível</span>
+                    </div>
+                    <div class="filament-specs">
+                        <div class="filament-spec-item">
+                            <strong>Temp Extrusão</strong>
+                            <span>250 - 270 °C</span>
+                        </div>
+                        <div class="filament-spec-item">
+                            <strong>Temp Mesa</strong>
+                            <span>80 °C (Limite Máx.)</span>
+                        </div>
+                    </div>
+                    <p class="filament-body">O encolhimento térmico acentuado exige uma câmara aquecida fechada. A A1 Mini, por ser aberta, sofre com correntes de ar, causando empenamento estrutural (warping) severo e fraturas nas camadas.</p>
+                </div>
+                <div class="filament-tips">
+                    <strong>💡 Exemplos & Dicas:</strong>
+                    Evite. Se for inevitável: imprima apenas peças pequenas (menos de 40mm) posicionadas no centro da mesa, ative uma "Saia Protetora" (Draft Shield) alta no fatiador e zere o cooler de resfriamento.
+                </div>
+            </div>
+
+            <!-- PA-CF / PAHT-CF / PC -->
+            <div class="filament-card" data-rating="1" data-name="nylon pc pa-cf paht-cf">
+                <div>
+                    <div class="filament-header">
+                        <span class="filament-name">Nylon / PC / PAHT-CF</span>
+                        <div class="star-rating">
+                            <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg class="star-icon empty" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                    </div>
+                    <div class="filament-badges">
+                        <span class="badge-compat n-recomendado">Não Recomendado</span>
+                        <span class="badge-ams" style="background-color: var(--accent-red); color: white;">AMS Lite: Risco de Quebra</span>
+                    </div>
+                    <div class="filament-specs">
+                        <div class="filament-spec-item">
+                            <strong>Temp Extrusão</strong>
+                            <span>270 - 290 °C</span>
+                        </div>
+                        <div class="filament-spec-item">
+                            <strong>Temp Mesa</strong>
+                            <span>80 °C (Insuficiente)</span>
+                        </div>
+                    </div>
+                    <p class="filament-body">Materiais industriais que demandam mesa acima de 100°C e cabine enclausurada estável. Tentar imprimir Nylon ou Policarbonato na mesa de 80°C da A1 Mini invariavelmente resultará em descolamento da peça.</p>
+                </div>
+                <div class="filament-tips">
+                    <strong>💡 Exemplos & Dicas:</strong>
+                    Não tente rodar em produção. As fibras de carbono quebradiças do PA-CF também podem se romper dentro dos tubos PTFE longos e do alimentador giratório do AMS Lite, entupindo o sistema.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECTION 3: PADRÕES DE PREENCHIMENTO -->
+    <div id="tab-infills" class="tab-content">
+        <h2 style="margin-bottom: 10px;">Atlas de Padrões de Preenchimento (Infill)</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">
+            A escolha do preenchimento define a durabilidade estrutural, o tempo de impressão e a segurança mecânica da peça contra falhas de colisão a altas velocidades. Abaixo, detalhamos todos os 15 padrões disponíveis no fatiador da Bambu Lab.
+        </p>
+
+        <div class="infill-dictionary">
+            
+            <!-- 1. Gyroid -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M0,20 Q25,0 50,20 T100,20" fill="none" stroke="#00b074" stroke-width="4" filter="drop-shadow(0 0 3px rgba(0,176,116,0.6))"/>
+                        <path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="#00b074" stroke-width="4" filter="drop-shadow(0 0 3px rgba(0,176,116,0.6))"/>
+                        <path d="M0,80 Q25,60 50,80 T100,80" fill="none" stroke="#00b074" stroke-width="4" filter="drop-shadow(0 0 3px rgba(0,176,116,0.6))"/>
+                        <path d="M20,0 Q0,25 20,50 T20,100" fill="none" stroke="#00b074" stroke-width="2" stroke-dasharray="3,3" opacity="0.6"/>
+                        <path d="M50,0 Q30,25 50,50 T50,100" fill="none" stroke="#00b074" stroke-width="2" stroke-dasharray="3,3" opacity="0.6"/>
+                        <path d="M80,0 Q60,25 80,50 T80,100" fill="none" stroke="#00b074" stroke-width="2" stroke-dasharray="3,3" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Giroide (Gyroid) <span class="infill-type-badge">3D Isotrópico</span></h3>
+                    <p class="infill-desc">Curvas tridimensionais senoidais que se alternam sem nunca se cruzar na mesma camada. É o padrão de ouro moderno.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Força igual em todas as direções (XY e Z). Não range ou vibra o bico.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Peças funcionais, TPU flexível. Use de 10% a 25% de densidade.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Zero colisões de bico a altas velocidades.</li>
+                            <li>Resistência mecânica isotrópica.</li>
+                            <li>Permite drenagem de fluidos e ventilação.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Pode causar vibração oscilatória no eixo Y (mesa slinger).</li>
+                            <li>Tempo de processamento ligeiramente maior.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Grid -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <line x1="20" y1="0" x2="20" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="50" y1="0" x2="50" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="80" y1="0" x2="80" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="0" y1="20" x2="100" y2="20" stroke="#00b074" stroke-width="3" />
+                        <line x1="0" y1="50" x2="100" y2="50" stroke="#00b074" stroke-width="3" />
+                        <line x1="0" y1="80" x2="100" y2="80" stroke="#00b074" stroke-width="3" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Grade (Grid) <span class="infill-type-badge">2D Quadrado</span></h3>
+                    <p class="infill-desc">Grade ortogonal simples formada por linhas contínuas cruzando-se a 90 graus na mesma camada.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Grande resistência à compressão vertical. Textura rígida interna.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Impressão de caixas simples em alta velocidade com PLA Matte.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Processamento simples e velocidade de impressão linear alta.</li>
+                            <li>Teto da peça fica muito bem suportado.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>O bico bate e raspa nas intersecções das linhas na mesma camada.</li>
+                            <li>Em velocidades de 300mm/s+, a colisão constante pode descolar a peça.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Cubic -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <polygon points="50,15 85,35 50,55 15,35" fill="none" stroke="#00b074" stroke-width="3"/>
+                        <polygon points="50,55 85,35 85,75 50,95" fill="none" stroke="#00b074" stroke-width="2" stroke-dasharray="2,2"/>
+                        <polygon points="50,55 15,35 15,75 50,95" fill="none" stroke="#00b074" stroke-width="2" stroke-dasharray="2,2"/>
+                        <line x1="50" y1="55" x2="50" y2="95" stroke="#00b074" stroke-width="3" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Cúbico (Cubic) <span class="infill-type-badge">3D Cúbico</span></h3>
+                    <p class="infill-desc">Gera cubos tridimensionais inclinados que se deslocam e mudam de escala gradualmente conforme a altura aumenta.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Resistência mecânica equilibrada contra torções laterais.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Gaxetas rígidas e peças de encaixe mecânico de médio porte.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Evita longos caminhos de colisão repetitivos comparado ao Grid.</li>
+                            <li>Ótimo suporte para camadas superiores com economia de material.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Ainda sofre pequenas colisões pontuais na extrusão cruzada.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Adaptive Cubic -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <rect x="10" y="10" width="80" height="80" fill="none" stroke="#00b074" stroke-width="2" />
+                        <rect x="10" y="10" width="40" height="40" fill="none" stroke="#00b074" stroke-width="3" />
+                        <rect x="50" y="10" width="20" height="20" fill="none" stroke="#00b074" stroke-width="4" />
+                        <rect x="70" y="10" width="20" height="20" fill="none" stroke="#00b074" stroke-width="4" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Cúbico Adaptativo (Adaptive Cubic) <span class="infill-type-badge">3D Otimizado</span></h3>
+                    <p class="infill-desc">Calcula a proximidade das superfícies e cria preenchimento denso apenas nos locais que suportam tetos, mantendo o miolo oco.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Interior gradativo: muito vazio nas áreas inferiores e denso perto do topo.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Peças grandes e altas de decoração. Economiza até 40% de material.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Reduz absurdamente o gasto de filamento em peças volumosas.</li>
+                            <li>Excelente tempo de impressão final.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Pode enfraquecer o centro mecânico de peças que precisam de tração interna.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Lines -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <line x1="0" y1="10" x2="100" y2="10" stroke="#00b074" stroke-width="3" />
+                        <line x1="0" y1="40" x2="100" y2="40" stroke="#00b074" stroke-width="3" />
+                        <line x1="0" y1="70" x2="100" y2="70" stroke="#00b074" stroke-width="3" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Linhas (Lines) <span class="infill-type-badge">2D Unidirecional</span></h3>
+                    <p class="infill-desc">Imprime linhas paralelas contínuas em uma direção em uma camada, e depois alterna para 90 graus na camada seguinte.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Peça leve e frágil ao apertar lateralmente. Visual interno limpo.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Prototipagem rápida de encaixes onde a força interna não importa.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Zero colisões de bico, pois as linhas nunca se cruzam na mesma camada.</li>
+                            <li>Muito rápido de fatiar e imprimir.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Baixa resistência ao cisalhamento e impactos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Rectilinear -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <line x1="10" y1="0" x2="10" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="30" y1="0" x2="30" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="50" y1="0" x2="50" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="70" y1="0" x2="70" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="90" y1="0" x2="90" y2="100" stroke="#00b074" stroke-width="3" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Retilíneo (Rectilinear) <span class="infill-type-badge">2D Linear</span></h3>
+                    <p class="infill-desc">Semelhante ao Lines, mas otimizado para preencher as passagens em velocidades constantes com o menor movimento angular possível.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Preenchimento padrão estruturado, mas de parede única.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Modelos de rascunho de engenharia (Draft).</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Altamente estável e não estressa a cinemática da A1 Mini.</li>
+                            <li>Gasto previsível de filamento.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Fragilidade no plano horizontal caso a adesão de camada falhe.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Aligned Rectilinear -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="#00b074" stroke-width="3" />
+                        <line x1="20" y1="0" x2="100" y2="80" stroke="#00b074" stroke-width="3" />
+                        <line x1="0" y1="20" x2="80" y2="100" stroke="#00b074" stroke-width="3" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Retilíneo Alinhado (Aligned Rectilinear) <span class="infill-type-badge">2D Óptico</span></h3>
+                    <p class="infill-desc">As linhas de preenchimento são sempre impressas na mesma orientação angular em todas as camadas (ex: sempre a 45 graus).</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>As camadas se empilham exatamente uma sobre as outras criando colunas.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Peças impressas com filamentos translúcidos/transparentes (PETG Claro).</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Evita refração de luz cruzada, melhorando a clareza óptica do material.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Praticamente sem força estrutural fora da vertical.</li>
+                            <li>Não serve para peças mecânicas funcionais.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Honeycomb -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M30,10 L50,10 L60,27 L50,44 L30,44 L20,27 Z M70,10 L90,10 L100,27 L90,44 L70,44 L60,27 Z M50,44 L70,44 L80,61 L70,78 L50,78 L40,61 Z M10,44 L30,44 L40,61 L30,78 L10,78 L0,61 Z" fill="none" stroke="#00b074" stroke-width="2.5" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Colmeia (Honeycomb) <span class="infill-type-badge">2D Hexagonal</span></h3>
+                    <p class="infill-desc">Padrão geométrico clássico imitando alvéolos de abelha. Muito rígido no plano horizontal.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Superfície lateral extremamente firme e resistente a esmagamento.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Painéis expostos, design com paredes transparentes para exibir o infill.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Excelente rigidez transversal com peso moderado.</li>
+                            <li>Estética visual muito valorizada.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Gera muitas curvas fechadas, exigindo desaceleração constante do motor.</li>
+                            <li>Consome mais filamento que o Giroide pelo mesmo volume de resistência.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Triangles -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <line x1="0" y1="10" x2="100" y2="10" stroke="#00b074" stroke-width="2" />
+                        <line x1="0" y1="50" x2="100" y2="50" stroke="#00b074" stroke-width="2" />
+                        <line x1="0" y1="90" x2="100" y2="90" stroke="#00b074" stroke-width="2" />
+                        <line x1="10" y1="0" x2="60" y2="100" stroke="#00b074" stroke-width="2" />
+                        <line x1="50" y1="0" x2="100" y2="100" stroke="#00b074" stroke-width="2" />
+                        <line x1="90" y1="0" x2="40" y2="100" stroke="#00b074" stroke-width="2" />
+                        <line x1="90" y1="0" x2="40" y2="100" stroke="#00b074" stroke-width="2" />
+                        <line x1="40" y1="0" x2="90" y2="100" stroke="#00b074" stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Triângulos (Triangles) <span class="infill-type-badge">2D Rígido</span></h3>
+                    <p class="infill-desc">Estrutura treliçada de três eixos que gera triângulos perfeitos em cruzamento planar rígido.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Imobilidade estrutural no plano XY. Praticamente não flexiona.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Hastes de fixação longas e finas sujeitas a cargas de flexão.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Estrutura de treliça clássica de alta performance mecânica vertical e lateral.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Problemas severos de colisão do bico nas interseções triplas.</li>
+                            <li>Gera muito ruído e desgaste no bico de aço inoxidável se rodar muito rápido.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Tri-hexagonal -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M 0,30 L 100,30 M 0,70 L 100,70 M 30,0 L 80,100 M 0,10 L 50,100 M 70,0 L 100,60 M 70,0 L 20,100 M 100,10 L 50,100" fill="none" stroke="#00b074" stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Tri-hexagonal <span class="infill-type-badge">2D Híbrido</span></h3>
+                    <p class="infill-desc">Intersecção de linhas formando hexágonos rodeados por triângulos pequenos, dispersando as forças de impacto.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Alta capacidade de absorção de impacto sem fratura catastrófica.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Caixas protetoras de equipamentos eletrônicos ou cases de ferramentas.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Distribuição de tensão mais uniforme que o padrão Honeycomb básico.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Frequência alta de retração no bico durante a confecção de cada camada.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. Concentric -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <rect x="10" y="10" width="80" height="80" fill="none" stroke="#00b074" stroke-width="4" />
+                        <rect x="25" y="25" width="50" height="50" fill="none" stroke="#00b074" stroke-width="3" />
+                        <rect x="40" y="40" width="20" height="20" fill="none" stroke="#00b074" stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Concêntrico (Concentric) <span class="infill-type-badge">2D Geométrico</span></h3>
+                    <p class="infill-desc">Cria réplicas internas da parede da peça encolhendo-as em direção ao centro geométrico.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Flexibilidade radial homogênea. Transparência perfeita nas bordas.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Modelos esféricos macios de TPU ou peças com polímeros transparentes.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Permite que filamentos elásticos se deformem uniformemente sem travar.</li>
+                            <li>Velocidade máxima por ser composto por perímetros contínuos.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li><strong>AVISO CRÍTICO:</strong> Não suporta tetos planos. O teto desaba pois não há suporte vertical.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. Lightning -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M 50,100 L 50,70 L 30,50 L 30,30 L 10,15 M 30,30 L 40,20 L 50,15 M 50,70 L 70,50 L 70,30 L 90,15 M 70,30 L 60,20" fill="none" stroke="#00b074" stroke-width="3" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Relâmpago (Lightning) <span class="infill-type-badge">3D Estético</span></h3>
+                    <p class="infill-desc">Baseado no conceito de suportes internos tipo árvore. Começa oco e ramifica-se apenas perto do teto da peça.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>A peça fica praticamente oca, com uma teia de aranha estrutural sob a tampa.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Bustos decorativos, action figures, maquetes e estátuas de vitrine.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Economia extrema de filamento (até 70% comparado a outros).</li>
+                            <li>Reduz o tempo de impressão drasticamente.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>A peça não tem resistência mecânica interna a apertos ou quedas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13. Hilbert Curve -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M 10,10 L 10,30 L 30,30 L 30,10 L 50,10 L 50,30 L 70,30 L 70,10 L 90,10 L 90,50 L 70,50 L 70,70 L 90,70 L 90,90 L 70,90 L 70,90 L 50,90 L 50,70 L 30,70 L 30,90 L 10,90 L 10,50 L 30,50 L 30,70" fill="none" stroke="#00b074" stroke-width="2" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Curva de Hilbert (Hilbert Curve) <span class="infill-type-badge">2D Fractal</span></h3>
+                    <p class="infill-desc">Preenchimento gerado a partir de uma curva fractal matemática que preenche o espaço sem se auto-cruzar.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Textura interna extremamente complexa, semelhante a um labirinto compacto.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Usado principalmente como padrão decorativo de "Camada Superior/Inferior" nas configurações.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Absorção acústica interna devido ao labirinto acústico que cria.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Fatiamento muito demorado.</li>
+                            <li>Velocidade de impressão drasticamente reduzida por conta dos giros constantes.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 14. Archimedean Chords -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <path d="M 50,50 A 10,10 0 0,0 30,50 A 20,20 0 0,0 70,50 A 30,30 0 0,0 10,50 A 40,40 0 0,0 90,50" fill="none" stroke="#00b074" stroke-width="2.5" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Espiral de Arquimedes (Archimedean Chords) <span class="infill-type-badge">2D Espiral</span></h3>
+                    <p class="infill-desc">Gera linhas circulares em formato de espiral contínua a partir do centro da peça até as bordas externas.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Flexibilidade em espiral concêntrica. Textura geométrica circular.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Excelente para acabamentos de topo circulares ou copos vazados flexíveis.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Impressão suave e contínua, sem solavancos mecânicos.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Não suporta tetos retos horizontais de grandes dimensões.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 15. Octagram Spiral -->
+            <div class="infill-card">
+                <div class="infill-visualizer">
+                    <svg viewBox="0 0 100 100">
+                        <polygon points="50,10 62,38 90,50 62,62 50,90 38,62 10,50 38,38" fill="none" stroke="#00b074" stroke-width="2" />
+                        <polygon points="50,25 57,43 75,50 57,57 50,75 43,57 25,50 43,43" fill="none" stroke="#00b074" stroke-width="1.5" />
+                    </svg>
+                </div>
+                <div class="infill-card-details">
+                    <h3>Octagrama Espiral (Octagram Spiral) <span class="infill-type-badge">2D Estelar</span></h3>
+                    <p class="infill-desc">Desenha uma estrela geométrica de 8 pontas repetitiva que irradia do centro do objeto até os contornos externos.</p>
+                    <div class="infill-meta-grid">
+                        <div class="infill-meta-column">
+                            <h5>O que esperar na peça</h5>
+                            <p>Efeito holográfico/refletor belíssimo nas superfícies planas impressas diretamente na mesa.</p>
+                        </div>
+                        <div class="infill-meta-column">
+                            <h5>Melhor Uso & Boas Práticas</h5>
+                            <p>Acabamento estético de primeira camada (Bottom) ou tampas de caixas de presente.</p>
+                        </div>
+                    </div>
+                    <div class="pro-con-grid">
+                        <ul class="pro-list">
+                            <li>Aparência visual premium inigualável quando usado como camada visível.</li>
+                        </ul>
+                        <ul class="con-list">
+                            <li>Uso ineficiente e lento se configurado como preenchimento interno esparso (Sparse Infill).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECTION 4: VELOCIDADE & FLUXO -->
+    <div id="tab-speeds" class="tab-content">
+        <h2>Perfis Dinâmicos de Velocidade e Aceleração</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">
+            A Bambu Lab A1 Mini, apesar de ser uma impressora cartesiana de mesa móvel (Bed Slinger), alcança acelerações de até 10.000 mm/s² devido a guias lineares totalmente metálicas e compensação ativa de vibração por sensores.
+        </p>
+
+        <div class="grid-cards">
+            <div class="card">
+                <h3>Primeira Camada</h3>
+                <p>Configurada por padrão em <strong>50 mm/s</strong> para a linha de extrusão inicial e 105 mm/s para preenchimento da base. A aceleração é reduzida para 500 mm/s² nesta fase para garantir a fixação do material à placa PEI.</p>
+            </div>
+            <div class="card">
+                <h3>Paredes Externas</h3>
+                <p>Fixada em <strong>200 mm/s</strong> com aceleração de 5.000 mm/s². Limitar a velocidade na parede visível garante brilho homogêneo do filamento (especialmente PLA Silk) e previne marcas de vibração.</p>
+            </div>
+            <div class="card">
+                <h3>Paredes Internas e Preenchimento</h3>
+                <p>As paredes internas rodam em até <strong>300 mm/s</strong> e o preenchimento esparso (Infill) vai a <strong>270 - 330 mm/s</strong> com aceleração de 10.000 mm/s² aproveitando a estrutura de alta rigidez.</p>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 20px;">Calculadora de Taxa de Fluxo Volumétrico</h2>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">
+            O limitador de velocidade real em uma impressora 3D de alta performance não é o motor, mas sim a capacidade do aquecedor cerâmico do hotend de derreter o plástico a tempo. A fórmula matemática para calcular o fluxo volumétrico é:
+            <br>
+            <strong class="highlight-accent" style="font-family: 'Fira Code', monospace; display: block; margin-top: 10px; text-align: center;">Fluxo (mm³/s) = Altura da Camada (mm) × Largura da Extrusão (mm) × Velocidade (mm/s)</strong>
+        </p>
+
+        <!-- Dynamic Calculator -->
+        <div class="calculator-container">
+            <div class="calculator-inputs">
+                <h3 style="margin-bottom: 10px;">Parâmetros de Corte</h3>
+                
+                <div class="form-group">
+                    <label for="calc-filament">Material do Filamento</label>
+                    <select id="calc-filament" onchange="calculateFlow()">
+                        <option value="pla">PLA Basic / Matte (Limite ~21 mm³/s)</option>
+                        <option value="petg">PETG (Limite ~15 mm³/s)</option>
+                        <option value="tpu">TPU 95A (Limite ~5 mm³/s)</option>
+                        <option value="abs">ABS / ASA (Limite ~15 mm³/s)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-nozzle">Diâmetro do Bico (Nozzle)</label>
+                    <select id="calc-nozzle" onchange="calculateFlow()">
+                        <option value="0.4">0.4 mm</option>
+                        <option value="0.2">0.2 mm</option>
+                        <option value="0.6">0.6 mm</option>
+                        <option value="0.8">0.8 mm</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-height">Altura da Camada (mm)</label>
+                    <input type="number" id="calc-height" value="0.20" step="0.02" min="0.04" max="0.6" oninput="calculateFlow()">
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-width">Largura da Linha (mm)</label>
+                    <input type="number" id="calc-width" value="0.42" step="0.02" min="0.15" max="1.2" oninput="calculateFlow()">
+                </div>
+
+                <div class="form-group">
+                    <label for="calc-speed">Velocidade de Impressão (mm/s)</label>
+                    <input type="number" id="calc-speed" value="250" step="10" min="10" max="500" oninput="calculateFlow()">
+                </div>
+            </div>
+
+            <div class="calculator-results">
+                <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Fluxo Calculado</div>
+                <div class="flow-display-value" id="flow-val">21.0</div>
+                <div class="flow-display-unit">mm³/s</div>
+                
+                <div class="flow-status-indicator safe" id="flow-status">Seguro</div>
+                <p class="flow-advice" id="flow-advice">A taxa de fluxo está dentro do limite operacional recomendado para o bico e filamento selecionados.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 5: CALIBRAÇÃO & PRÁTICAS -->
+    <div id="tab-calibration" class="tab-content">
+        <h2>Práticas Recomendadas de Manutenção e Calibração</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">
+            A A1 Mini possui sensores avançados que realizam calibrações automáticas. Para extrair a melhor qualidade, siga as diretrizes abaixo.
+        </p>
+
+        <div class="infill-dictionary">
+            
+            <div class="card" style="margin-bottom: 20px;">
+                <h3 style="color: var(--primary);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:5px;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Calibração Dinâmica de Fluxo (Flow Dynamics)</h3>
+                <p style="font-size:0.95rem; line-height:1.6;">
+                    A A1 Mini possui um sensor de correntes parasitas (eddy current sensor) posicionado na ponta do cabeçote. Esse sensor mede a pressão interna do bico em tempo real. 
+                    <br><br>
+                    <strong>Recomendação:</strong> Ative a calibração de fluxo (Flow Dynamics Calibration) sempre que trocar a marca ou lote do filamento. Isso atualiza automaticamente o valor do fator <em>Pressure Advance (K-Factor)</em>, eliminando cantos arredondados ou excesso de filamento nas paradas e retomas de extrusão.
+                </p>
+            </div>
+
+            <div class="card" style="margin-bottom: 20px;">
+                <h3 style="color: var(--primary);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:5px;"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg> Cuidados com a Chapa PEI Texturizada</h3>
+                <p style="font-size:0.95rem; line-height:1.6;">
+                    A mesa magnética texturizada PEI original da Bambu Lab oferece uma adesão fantástica quando aquecida a 55-65°C para PLA e 70-80°C para PETG.
+                    <br><br>
+                    <strong>Procedimento de Limpeza:</strong> O óleo natural dos dedos é o principal causador de descolamento de peças. Lave a chapa regularmente usando <strong>água morna e detergente neutro</strong> com o lado macio da esponja. Evite o uso exclusivo de Álcool Isopropílico (IPA), pois ele apenas dissolve a gordura superficial sem removê-la da textura rugosa do PEI.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--primary);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:middle; margin-right:5px;"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg> AMS Lite: Cuidados e Diretrizes de Uso</h3>
+                <p style="font-size:0.95rem; line-height:1.6;">
+                    O sistema AMS Lite alimenta até 4 cores diretamente na extrusora. Para evitar danos ao sistema rotativo de tração:
+                </p>
+                <ul style="padding-left:20px; margin-top:10px; color: var(--text-muted);">
+                    <li style="margin-bottom:6px;"><strong>Carretéis de Papelão:</strong> Não são recomendados diretamente nos eixos rotativos do AMS Lite, pois podem escorregar ou soltar pó de papelão que obstrui os sensores. Imprima anéis adaptadores de borda para carretéis de papelão.</li>
+                    <li style="margin-bottom:6px;"><strong>Filamentos Proibidos no AMS:</strong> TPU (muito flexível), filamentos com fibras grossas de madeira ou CF que quebram facilmente ao dobrar nos caminhos internos de alimentação.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- JavaScript Logic -->
+<script>
+    // Tab switcher function
+    function switchTab(evt, tabId) {
+        const tabcontents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabcontents.length; i++) {
+            tabcontents[i].classList.remove("active");
+        }
+
+        const tablinks = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Nozzle specifications database
+    const nozzlesData = {
+        '0.4': {
+            name: "Nozzle Padrão Versátil (0.4 mm)",
+            material: "Aço Inoxidável / Aço Temperado",
+            layer: "0.08mm a 0.28mm",
+            flow: "~15 - 21 mm³/s",
+            clog: "Muito Baixo",
+            clogColor: "#00b074",
+            desc: "O bico padrão que acompanha a A1 Mini. Oferece o equilíbrio perfeito entre velocidade e nível de detalhe. Altamente recomendado para PLA, PETG e TPU convencionais. A versão em aço inoxidável é a padrão, mas existe o upgrade oficial em aço temperado caso queira rodar filamentos carregados como PLA-CF.",
+            tip: "💡 Dica do Técnico: Para impressões de uso geral, mantenha a largura de linha em 0.42mm. Se precisar imprimir saliências ou pontes severas sem suportes, reduzir a largura da linha de parede externa para 0.38mm pode melhorar a fixação em balanço."
+        },
+        '0.2': {
+            name: "Nozzle Ultra-Detalhado (0.2 mm)",
+            material: "Aço Inoxidável apenas",
+            layer: "0.04mm a 0.12mm (Doce: 0.08mm)",
+            flow: "~2 - 4 mm³/s",
+            clog: "Elevado (Sem fibras)",
+            clogColor: "#ef4444",
+            desc: "Ideal para miniaturas de RPG, joias, medalhas ou impressões com texto extremamente pequeno. Produz linhas de camada quase invisíveis. Devido à sua abertura minúscula, o filamento deve estar perfeitamente seco e livre de qualquer partícula.",
+            tip: "💡 Dica do Técnico: NUNCA tente rodar filamentos com partículas como madeira, fibra de carbono, ou filamento que brilha no escuro (Glow) sob o risco de entupimento instantâneo irreversível no primeiro minuto."
+        },
+        '0.6': {
+            name: "Nozzle Técnico de Alto Fluxo (0.6 mm)",
+            material: "Aço Temperado apenas",
+            layer: "0.15mm a 0.42mm (Doce: 0.30mm)",
+            flow: "~20 - 25 mm³/s",
+            clog: "Praticamente Inexistente",
+            clogColor: "#00b074",
+            desc: "O nozzle ideal para quem trabalha com filamentos abrasivos contendo Fibra de Carbono (CF) ou Fibra de Vidro (GF). Por ter um canal de saída maior, reduz sensivelmente a chance de entupimento com aglomerados de fibras.",
+            tip: "💡 Dica do Técnico: Ao utilizar esse bico, configure o fatiador para usar 'Arredondar Cantos' (Cladding/Arc Fitting) nas curvas para evitar que a inércia da linha de extrusão mais grossa cause cantos inchados."
+        },
+        '0.8': {
+            name: "Nozzle Industrial de Alta Vazão (0.8 mm)",
+            material: "Aço Temperado apenas",
+            layer: "0.20mm a 0.56mm (Doce: 0.40mm)",
+            flow: "~24 - 28 mm³/s",
+            clog: "Nulo",
+            clogColor: "#00b074",
+            desc: "Voltado para protótipos mecânicos de escala industrial ou vasos decorativos gigantes de parede única. O tempo de impressão cai drasticamente, mas as marcas de linha de camada tornam-se extremamente aparentes.",
+            tip: "💡 Dica do Técnico: O limite de vazão da A1 Mini com bico 0.8mm será sempre a potência do elemento térmico do hotend. Mesmo que a física do bico permita, limite a velocidade de impressão para evitar sub-extrusão por plástico frio."
+        }
+    };
+
+    function selectNozzle(size) {
+        // Toggle active menu button
+        const buttons = document.querySelectorAll('.nozzle-btn');
+        buttons.forEach(btn => {
+            if (btn.querySelector('.nozzle-btn-size').textContent.includes(size)) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        // Update dashboard content
+        const data = nozzlesData[size];
+        document.getElementById('nozzle-name').textContent = data.name;
+        document.getElementById('nozzle-material').textContent = data.material;
+        document.getElementById('nozzle-layer').textContent = data.layer;
+        document.getElementById('nozzle-flow').textContent = data.flow;
+        
+        const clogEl = document.getElementById('nozzle-clog');
+        clogEl.textContent = data.clog;
+        clogEl.style.color = data.clogColor;
+        
+        document.getElementById('nozzle-desc').textContent = data.desc;
+        document.getElementById('nozzle-tip').innerHTML = data.tip;
+    }
+
+    // Filament filter & search engine
+    let currentFilter = 'all';
+
+    function setFilamentFilter(filter, evt) {
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        evt.currentTarget.classList.add('active');
+        currentFilter = filter;
+        filterFilaments();
+    }
+
+    function filterFilaments() {
+        const searchQuery = document.getElementById('filament-search').value.toLowerCase();
+        const cards = document.querySelectorAll('.filament-card');
+
+        cards.forEach(card => {
+            const nameAttr = card.getAttribute('data-name');
+            const ratingAttr = card.getAttribute('data-rating');
+            
+            const matchesSearch = nameAttr.includes(searchQuery);
+            let matchesFilter = false;
+
+            if (currentFilter === 'all') {
+                matchesFilter = true;
+            } else if (currentFilter === '5' && ratingAttr === '5') {
+                matchesFilter = true;
+            } else if (currentFilter === '4' && ratingAttr === '4') {
+                matchesFilter = true;
+            } else if (currentFilter === 'low' && parseInt(ratingAttr) < 3) {
+                matchesFilter = true;
+            }
+
+            if (matchesSearch && matchesFilter) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Volumetric Flow Calculator
+    // Volumetric limits database by filament type and nozzle
+    const flowLimits = {
+        'pla': { '0.2': 3.5, '0.4': 21.0, '0.6': 25.0, '0.8': 28.0 },
+        'petg': { '0.2': 2.5, '0.4': 14.0, '0.6': 18.0, '0.8': 20.0 },
+        'tpu': { '0.2': 1.5, '0.4': 5.0, '0.6': 7.0, '0.8': 8.0 },
+        'abs': { '0.2': 2.8, '0.4': 15.0, '0.6': 19.0, '0.8': 21.0 }
+    };
+
+    function calculateFlow() {
+        const filament = document.getElementById('calc-filament').value;
+        const nozzle = document.getElementById('calc-nozzle').value;
+        const height = parseFloat(document.getElementById('calc-height').value);
+        const width = parseFloat(document.getElementById('calc-width').value);
+        const speed = parseFloat(document.getElementById('calc-speed').value);
+
+        // Auto adjust suggestions if nozzle changes
+        if (document.activeElement && document.activeElement.id === 'calc-nozzle') {
+            // Suggest default values for layer height and line width
+            const n = parseFloat(nozzle);
+            document.getElementById('calc-width').value = (n * 1.05).toFixed(2);
+            document.getElementById('calc-height').value = (n * 0.5).toFixed(2);
+        }
+
+        // Formula: Flow = Height * Width * Speed
+        const flow = height * width * speed;
+        
+        // Show result
+        document.getElementById('flow-val').textContent = flow.toFixed(1);
+
+        // Check against limit
+        const limit = flowLimits[filament][nozzle];
+        const statusEl = document.getElementById('flow-status');
+        const adviceEl = document.getElementById('flow-advice');
+
+        if (flow <= limit * 0.8) {
+            statusEl.textContent = "SEGURO (Zona Fria)";
+            statusEl.className = "flow-status-indicator safe";
+            adviceEl.textContent = `Vazão excelente de ${flow.toFixed(1)} mm³/s. O cabeçote aquecedor derreterá o material de forma homogênea, sem risco de sub-extrusão ou perda de brilho.`;
+        } else if (flow <= limit) {
+            statusEl.textContent = "ALERTA (Próximo ao Limite)";
+            statusEl.className = "flow-status-indicator warning";
+            adviceEl.textContent = `Atenção: A taxa de ${flow.toFixed(1)} mm³/s está próxima do limite térmico de ${limit} mm³/s do hotend. Pode ocorrer leve perda de brilho no filamento (Silk) ou pequenas falhas cosméticas.`;
+        } else {
+            statusEl.textContent = "CRÍTICO (Risco de Falha)";
+            statusEl.className = "flow-status-indicator danger";
+            adviceEl.textContent = `Perigo! A taxa de ${flow.toFixed(1)} mm³/s excede o limite térmico de ${limit} mm³/s. O bico começará a bater (estalos na extrusora), causando falha catastrófica de sub-extrusão e entupimento. Reduza a velocidade ou a altura da camada!`;
+        }
+    }
+
+    // Run initial calculation
+    calculateFlow();
+</script>
+
+</body>
+</html>
